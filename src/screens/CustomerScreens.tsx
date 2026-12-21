@@ -103,17 +103,34 @@ export const CustomerHomeScreen: React.FC<{
         onClick={() => setBannerSlide((s) => (s + 1) % banners.length)}
         style={{
           borderRadius: 18,
-          background: 'linear-gradient(125deg, #4B1593 0%, #7029C9 55%, #8D42F5 100%)',
+          background: 'linear-gradient(125deg, #4A0080 0%, #7B1FA2 55%, #310062 100%)',
           color: '#FFFFFF',
-          padding: '16px 16px 10px',
+          padding: '15px 15px 10px',
           position: 'relative',
           overflow: 'hidden',
           cursor: 'pointer',
-          boxShadow: '0 8px 20px rgba(112, 41, 201, 0.22)',
+          boxShadow: '0 8px 20px rgba(74, 0, 128, 0.28)',
         }}
       >
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-          <div style={{ maxWidth: '58%', zIndex: 2 }}>
+        <img
+          src="/images/goshare-hero-bg.png"
+          alt="GoShare Vehicles"
+          style={{
+            position: 'absolute',
+            right: -12,
+            bottom: -4,
+            width: '56%',
+            height: '92%',
+            objectFit: 'cover',
+            objectPosition: 'center bottom',
+            opacity: 0.92,
+            maskImage: 'linear-gradient(to left, rgba(0,0,0,1) 60%, rgba(0,0,0,0) 100%)',
+            WebkitMaskImage: 'linear-gradient(to left, rgba(0,0,0,1) 60%, rgba(0,0,0,0) 100%)',
+            pointerEvents: 'none',
+          }}
+        />
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', position: 'relative', zIndex: 2 }}>
+          <div style={{ maxWidth: '58%' }}>
             <h2
               style={{
                 fontSize: 19,
@@ -132,21 +149,16 @@ export const CustomerHomeScreen: React.FC<{
                   key={b}
                   style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 11.5, fontWeight: 500 }}
                 >
-                  <CheckCircle2 size={13} color="#5DF22E" />
+                  <CheckCircle2 size={13} color="#65E619" />
                   <span>{b}</span>
                 </div>
               ))}
             </div>
           </div>
-
-          <div style={{ display: 'flex', alignItems: 'flex-end', gap: 2, zIndex: 2 }}>
-            <VehicleIllustration category="auto" width={68} height={48} />
-            <VehicleIllustration category="car" width={78} height={50} />
-          </div>
         </div>
 
         {/* Dots */}
-        <div style={{ display: 'flex', justifyContent: 'center', gap: 6, marginTop: 8 }}>
+        <div style={{ display: 'flex', justifyContent: 'center', gap: 6, marginTop: 10, position: 'relative', zIndex: 2 }}>
           {banners.map((_, idx) => (
             <span
               key={idx}

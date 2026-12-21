@@ -79,13 +79,32 @@ export const DriverHomeScreen: React.FC<{
       <div
         style={{
           borderRadius: 18,
-          background: 'linear-gradient(125deg, #4B1593 0%, #7029C9 55%, #8D42F5 100%)',
+          background: 'linear-gradient(125deg, #4A0080 0%, #7B1FA2 55%, #310062 100%)',
           color: '#FFFFFF',
-          padding: '15px 15px 10px',
-          boxShadow: '0 8px 20px rgba(112, 41, 201, 0.22)',
+          padding: '15px 15px 12px',
+          position: 'relative',
+          overflow: 'hidden',
+          boxShadow: '0 8px 20px rgba(74, 0, 128, 0.28)',
         }}
       >
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+        <img
+          src="/images/goshare-hero-bg.png"
+          alt="GoShare Driver Vehicles"
+          style={{
+            position: 'absolute',
+            right: -12,
+            bottom: -4,
+            width: '56%',
+            height: '92%',
+            objectFit: 'cover',
+            objectPosition: 'center bottom',
+            opacity: 0.92,
+            maskImage: 'linear-gradient(to left, rgba(0,0,0,1) 60%, rgba(0,0,0,0) 100%)',
+            WebkitMaskImage: 'linear-gradient(to left, rgba(0,0,0,1) 60%, rgba(0,0,0,0) 100%)',
+            pointerEvents: 'none',
+          }}
+        />
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', position: 'relative', zIndex: 2 }}>
           <div style={{ maxWidth: '58%' }}>
             <h2
               style={{
@@ -102,23 +121,18 @@ export const DriverHomeScreen: React.FC<{
             </h2>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 4, fontSize: 11.5 }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-                <CheckCircle2 size={13} color="#5DF22E" />
+                <CheckCircle2 size={13} color="#65E619" />
                 <span>Share Your Daily Route</span>
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-                <CheckCircle2 size={13} color="#5DF22E" />
+                <CheckCircle2 size={13} color="#65E619" />
                 <span>Get Ride Requests</span>
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-                <CheckCircle2 size={13} color="#5DF22E" />
+                <CheckCircle2 size={13} color="#65E619" />
                 <span>Earn for Every Seat</span>
               </div>
             </div>
-          </div>
-
-          <div style={{ display: 'flex', alignItems: 'flex-end', gap: 2 }}>
-            <VehicleIllustration category="auto" width={72} height={50} />
-            <VehicleIllustration category="car" width={76} height={48} />
           </div>
         </div>
       </div>
