@@ -130,19 +130,9 @@ export const SplashScreen: React.FC<{ onDone: () => void }> = ({ onDone }) => {
       />
 
       <div style={{ paddingTop: 58, textAlign: 'center', zIndex: 2 }}>
-        <div className="splash-logo-anim">
+        <div className="splash-logo-anim" style={{ marginBottom: 14 }}>
           <GoShareLogo size="lg" stacked />
         </div>
-
-        <svg width="240" height="14" viewBox="0 0 240 14" style={{ margin: '12px auto 8px' }}>
-          <path
-            d="M10 10 Q120 1 230 10"
-            stroke="#65E619"
-            strokeWidth="3.5"
-            strokeLinecap="round"
-            fill="none"
-          />
-        </svg>
 
         <p
           style={{

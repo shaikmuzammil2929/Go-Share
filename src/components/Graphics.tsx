@@ -5,20 +5,36 @@ export const GoShareLogo: React.FC<{ size?: 'sm' | 'md' | 'lg'; stacked?: boolea
   size = 'md',
   stacked = false,
 }) => {
+  if (stacked) {
+    return (
+      <img
+        src="/images/goshare-logo.png"
+        alt="GoShare — Shared Vehicle Ride Platform"
+        style={{
+          width: size === 'lg' ? 235 : 170,
+          height: 'auto',
+          display: 'block',
+          margin: '0 auto',
+          filter: 'drop-shadow(0 4px 12px rgba(26, 0, 56, 0.35))',
+        }}
+      />
+    );
+  }
+
   const scale = size === 'lg' ? 1.35 : size === 'sm' ? 0.78 : 1;
   return (
     <div
       style={{
         display: 'inline-flex',
-        flexDirection: stacked ? 'column' : 'row',
+        flexDirection: 'row',
         alignItems: 'center',
-        gap: stacked ? 4 : 8 * scale,
+        gap: 8 * scale,
         lineHeight: 1,
       }}
     >
       <svg
-        width={stacked ? 88 : 42 * scale}
-        height={stacked ? 54 : 30 * scale}
+        width={42 * scale}
+        height={30 * scale}
         viewBox="0 0 80 54"
         fill="none"
       >
@@ -49,10 +65,10 @@ export const GoShareLogo: React.FC<{ size?: 'sm' | 'md' | 'lg'; stacked?: boolea
         />
         <circle cx="52" cy="17.5" r="5.5" fill="#2B0054" />
       </svg>
-      <div style={{ textAlign: stacked ? 'center' : 'left' }}>
+      <div style={{ textAlign: 'left' }}>
         <div
           style={{
-            fontSize: (stacked ? 38 : 22) * scale,
+            fontSize: 22 * scale,
             fontWeight: 900,
             letterSpacing: '-0.03em',
             lineHeight: 1.02,
@@ -63,7 +79,7 @@ export const GoShareLogo: React.FC<{ size?: 'sm' | 'md' | 'lg'; stacked?: boolea
         </div>
         <div
           style={{
-            fontSize: (stacked ? 12.5 : 8.8) * scale,
+            fontSize: 8.8 * scale,
             fontWeight: 600,
             color: 'rgba(255,255,255,0.92)',
             marginTop: 2,
@@ -112,9 +128,8 @@ export const SkylineVehiclesBanner: React.FC<{ compact?: boolean }> = ({ compact
       style={{
         position: 'relative',
         width: '100%',
-        height: compact ? 148 : 240,
         overflow: 'hidden',
-        background: 'linear-gradient(180deg, rgba(74,0,128,0) 0%, rgba(49,0,98,0.85) 100%)',
+        marginTop: compact ? -10 : 0,
       }}
     >
       <img
@@ -122,9 +137,7 @@ export const SkylineVehiclesBanner: React.FC<{ compact?: boolean }> = ({ compact
         alt="GoShare Hyderabad Skyline and Vehicles"
         style={{
           width: '100%',
-          height: '100%',
-          objectFit: 'cover',
-          objectPosition: 'center bottom',
+          height: 'auto',
           display: 'block',
         }}
         onError={(e) => {
