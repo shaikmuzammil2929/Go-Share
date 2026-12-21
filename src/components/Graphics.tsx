@@ -5,91 +5,29 @@ export const GoShareLogo: React.FC<{ size?: 'sm' | 'md' | 'lg'; stacked?: boolea
   size = 'md',
   stacked = false,
 }) => {
-  if (stacked) {
-    return (
-      <img
-        src="/images/goshare-logo.png"
-        alt="GoShare — Shared Vehicle Ride Platform"
-        style={{
-          width: size === 'lg' ? 235 : 170,
-          height: 'auto',
-          display: 'block',
-          margin: '0 auto',
-          filter: 'drop-shadow(0 4px 12px rgba(26, 0, 56, 0.35))',
-        }}
-      />
-    );
-  }
+  const height = stacked
+    ? size === 'lg'
+      ? 150
+      : 110
+    : size === 'sm'
+    ? 40
+    : size === 'lg'
+    ? 72
+    : 56;
 
-  const scale = size === 'lg' ? 1.35 : size === 'sm' ? 0.78 : 1;
   return (
-    <div
+    <img
+      src="/images/goshare-logo.png"
+      alt="GoShare — Shared Vehicle Ride Platform"
       style={{
-        display: 'inline-flex',
-        flexDirection: 'row',
-        alignItems: 'center',
-        gap: 8 * scale,
-        lineHeight: 1,
+        height,
+        width: 'auto',
+        display: 'block',
+        margin: stacked ? '0 auto' : undefined,
+        objectFit: 'contain',
+        filter: 'drop-shadow(0 2px 8px rgba(26, 0, 56, 0.3))',
       }}
-    >
-      <svg
-        width={42 * scale}
-        height={30 * scale}
-        viewBox="0 0 80 54"
-        fill="none"
-      >
-        <path
-          d="M10 49 C14 33, 30 27, 45 25 C55 23, 62 19, 68 15"
-          stroke="#FFFFFF"
-          strokeWidth="12"
-          strokeLinecap="round"
-        />
-        <path
-          d="M16 49 C22 36, 36 30, 50 28"
-          stroke="#4A0080"
-          strokeWidth="2.5"
-          strokeDasharray="5 4"
-          strokeLinecap="round"
-        />
-        <path
-          d="M28 49 C33 37, 45 31, 60 28"
-          stroke="#65E619"
-          strokeWidth="6"
-          strokeLinecap="round"
-        />
-        <path
-          d="M52 4 C44.2 4 38 10.2 38 18 C38 27.8 52 40 52 40 C52 40 66 27.8 66 18 C66 10.2 59.8 4 52 4 Z"
-          fill="#65E619"
-          stroke="#39A30B"
-          strokeWidth="1.5"
-        />
-        <circle cx="52" cy="17.5" r="5.5" fill="#2B0054" />
-      </svg>
-      <div style={{ textAlign: 'left' }}>
-        <div
-          style={{
-            fontSize: 22 * scale,
-            fontWeight: 900,
-            letterSpacing: '-0.03em',
-            lineHeight: 1.02,
-          }}
-        >
-          <span style={{ color: '#FFFFFF' }}>Go</span>
-          <span style={{ color: '#65E619' }}>Share</span>
-        </div>
-        <div
-          style={{
-            fontSize: 8.8 * scale,
-            fontWeight: 600,
-            color: 'rgba(255,255,255,0.92)',
-            marginTop: 2,
-            letterSpacing: '0.01em',
-          }}
-        >
-          Shared Vehicle Ride Platform
-        </div>
-      </div>
-    </div>
+    />
   );
 };
 
