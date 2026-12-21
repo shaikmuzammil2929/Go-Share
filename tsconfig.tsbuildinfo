@@ -1,0 +1,1 @@
+{"root":["./src/app.tsx","./src/main.tsx","./src/components/appshell.tsx","./src/components/graphics.tsx","./src/data/mockdata.ts","./src/screens/adminandweb.tsx","./src/screens/authscreens.tsx","./src/screens/bookingandsubpages.tsx","./src/screens/customerscreens.tsx","./src/screens/driverscreens.tsx"],"version":"5.7.3"}
