@@ -123,7 +123,7 @@ input, select, textarea {
 .gs-header {
   background: linear-gradient(135deg, #4A0080 0%, #7B1FA2 58%, #310062 100%);
   color: var(--white);
-  padding: 12px 16px 26px;
+  padding: 12px 16px 14px;
   position: relative;
   flex-shrink: 0;
   z-index: 20;

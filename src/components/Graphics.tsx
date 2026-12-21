@@ -53,8 +53,7 @@ export const VehicleIllustration: React.FC<{
         height,
         objectFit: 'contain',
         display: 'block',
-        mixBlendMode: onDark ? 'normal' : 'multiply',
-        borderRadius: onDark ? 8 : 0,
+        borderRadius: onDark ? 8 : 6,
       }}
     />
   );

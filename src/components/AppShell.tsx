@@ -127,24 +127,6 @@ export const AppShell: React.FC<AppShellProps> = ({
         </div>
       </header>
 
-      {/* Overlapping Customer / Driver Mode Toggle Pill */}
-      <div className="mode-switch-wrap">
-        <button
-          className={`mode-switch-btn ${mode === 'customer' ? 'active' : ''}`}
-          onClick={() => onSwitchMode('customer')}
-        >
-          <User size={16} strokeWidth={2.4} />
-          <span>Customer</span>
-        </button>
-        <button
-          className={`mode-switch-btn ${mode === 'driver' ? 'active' : ''}`}
-          onClick={() => onSwitchMode('driver')}
-        >
-          <LifeBuoy size={16} strokeWidth={2.3} />
-          <span>Driver</span>
-        </button>
-      </div>
-
       {/* Main Scrollable Content */}
       <div className="scroll-area">{children}</div>
 
