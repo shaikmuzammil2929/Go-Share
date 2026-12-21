@@ -17,12 +17,13 @@ export const GoShareWaveHeader: React.FC<{
   onBack?: () => void;
   showFullHero?: boolean;
 }> = ({ title, onBack, showFullHero = true }) => (
-  <div
+  <header
     style={{
       position: 'relative',
       width: '100%',
+      flexShrink: 0,
       overflow: 'hidden',
-      background: 'linear-gradient(155deg, #5900AD 0%, #6E00CC 55%, #2B0057 100%)',
+      background: 'linear-gradient(155deg, #5800AE 0%, #7300CE 55%, #2B0057 100%)',
       color: '#FFFFFF',
     }}
   >
@@ -52,7 +53,25 @@ export const GoShareWaveHeader: React.FC<{
         paddingBottom: 2,
       }}
     >
-      <GoShareLogo size={title ? 'sm' : 'md'} />
+      <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+        <svg viewBox="0 0 180 95" style={{ height: 42, width: 76 }} fill="none">
+          <path d="M22 78C38 56 72 44 114 40L106 49C74 52 50 61 36 78H22Z" fill="#FFFFFF" />
+          <path d="M48 80C64 62 90 53 124 50L117 58C92 61 73 68 61 80H48Z" fill="#7CE82B" />
+          <path
+            d="M128 12C113 12 101 24 101 39C101 58 128 82 128 82C128 82 155 58 155 39C155 24 143 12 128 12ZM128 49C122 49 117 44 117 38C117 32 122 27 128 27C134 27 139 32 139 38C139 44 134 49 128 49Z"
+            fill="#7CE82B"
+          />
+          <path d="M148 34L167 36L152 46L148 34Z" fill="#7CE82B" />
+        </svg>
+        <div style={{ lineHeight: 1 }}>
+          <div style={{ fontSize: 28, fontWeight: 900, fontStyle: 'italic', letterSpacing: '-0.02em' }}>
+            Go<span style={{ color: '#7CE82B' }}>Share</span>
+          </div>
+          <div style={{ marginTop: 2, fontSize: 10.5, fontWeight: 600, color: 'rgba(255,255,255,0.95)' }}>
+            Shared Vehicle Ride Platform
+          </div>
+        </div>
+      </div>
 
       {title && (
         <div
@@ -89,17 +108,17 @@ export const GoShareWaveHeader: React.FC<{
       style={{
         position: 'relative',
         zIndex: 20,
-        marginTop: -22,
+        marginTop: -24,
         display: 'block',
         width: '100%',
-        height: 36,
+        height: 38,
       }}
       preserveAspectRatio="none"
     >
       <path d="M0,42 Q360,118 720,66 T1440,20 L1440,120 L0,120 Z" fill="#6CE51B" />
       <path d="M0,62 Q360,130 720,82 T1440,42 L1440,120 L0,120 Z" fill="#FFFFFF" />
     </svg>
-  </div>
+  </header>
 );
 
 export const SplashScreen: React.FC<{ onDone: () => void }> = ({ onDone }) => {
